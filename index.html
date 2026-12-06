@@ -2,81 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kettle &amp; Crumb Coffee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zarmeen Noman Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, friendly, young front-end developer; calm night-sky purple
+   IDEA: a night sky lit by her own work: each project is a glowing window floating in space
+   PICTURE: hero avatar ring with orbit glow; each project drawn as a small browser window mock
+   COLOUR and TYPE: deep indigo night #0d0820, violet glow #7c4dff, lavender text #c9b8ff; Sora + Inter
+   LAYOUT: sticky nav, centred hero, about, skills chips, alternating project rows, contact, footer */
+:root{color-scheme:dark;--bg:#0d0820;--bg2:#140c2e;--card:#1a1038;--line:#2e2160;--ink:#f1ecff;--soft:#b3a6d9;--acc:#8b5cf6;--acc2:#c4b5fd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vw at 75% -10%,#3b1d8a55,transparent 70%),radial-gradient(50vw 40vw at 0% 60%,#2a136a44,transparent 70%),var(--bg)}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:#0d0820cc;border-bottom:1px solid #ffffff10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Sora;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),#5b21b6);font-size:15px}
+nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+section{padding:clamp(56px,8vw,110px) 0}
+.hero{text-align:center;padding-top:clamp(48px,7vw,90px)}
+.avatar{width:170px;height:170px;margin:0 auto 28px;position:relative;display:grid;place-items:center}
+.avatar::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,#8b5cf655,transparent 65%)}
+.avatar .ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed #8b5cf688;animation:spin 30s linear infinite}
+.avatar .face{width:130px;height:130px;border-radius:50%;background:linear-gradient(145deg,#2b1766,#160d36);border:2px solid var(--acc);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:44px;color:var(--acc2);position:relative}
+.avatar .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--acc2);top:8px;left:50%;box-shadow:0 0 16px var(--acc2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hi{color:var(--soft);font-size:17px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:20px auto 0;color:var(--soft);font-size:17px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:.2s}
+.btn.p{background:var(--acc);border-color:var(--acc);box-shadow:0 8px 30px #8b5cf655}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--acc2)}
+.head{margin-bottom:40px}
+.head small{color:var(--acc2);font-size:15px;display:block;margin-bottom:8px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.about p{color:var(--soft);margin:0 0 14px;font-size:17px}
+.facts{display:grid;gap:14px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact b{font-family:Sora;display:block;font-size:17px}
+.fact span{color:var(--soft);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.chip{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-family:Sora;font-weight:600}
+.chip i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.chip small{display:block;font-family:Inter;font-weight:400;color:var(--soft);font-size:13px}
+.orb{width:120px;height:120px;margin:70px auto 0;border-radius:50%;display:grid;place-items:center;font:700 34px Sora;color:var(--acc2);background:radial-gradient(circle,#8b5cf633,transparent 70%);box-shadow:0 0 0 1px #8b5cf633,0 0 80px #8b5cf644;position:relative}
+.orb::after{content:"";position:absolute;inset:-24px -90px;border-radius:50%;border:1px solid #8b5cf633;transform:rotate(-8deg)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(56px,8vw,96px)}
+.proj:nth-child(even) .shot{order:2}
+.proj h3{font-size:clamp(22px,3vw,28px);margin:6px 0 12px}
+.proj .tag{color:var(--acc2);font-size:14px}
+.proj p{color:var(--soft);margin:0 0 20px}
+.proj .btn{min-height:44px;padding:0 20px;font-size:15px}
+.shot{position:relative}
+.shot::before{content:"";position:absolute;inset:-12%;background:radial-gradient(circle,#8b5cf640,transparent 65%);z-index:-1}
+.win{background:#f7f5ff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #0008;aspect-ratio:16/10;display:flex;flex-direction:column;transition:transform .3s}
+.proj:hover .win{transform:translateY(-6px) rotate(-.5deg)}
+.bar{height:26px;background:#e6e0fa;display:flex;align-items:center;gap:6px;padding:0 10px;flex:none}
+.bar i{width:9px;height:9px;border-radius:50%;background:#c4b5fd}
+.bar span{margin-left:10px;background:#fff;border-radius:5px;height:14px;flex:1;max-width:60%;font:10px/14px Inter;color:#8a80a8;padding:0 8px;overflow:hidden;white-space:nowrap}
+.pg{flex:1;padding:6%;display:grid;gap:5%;color:#2a1f4d}
+.pg .l{height:8px;border-radius:4px;background:#d8d0f3}
+.pg .t{height:16px;width:60%;border-radius:4px;background:#2a1f4d}
+.pg .b{height:22px;width:32%;border-radius:11px;background:var(--acc)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 div{border-radius:8px;background:#ebe5ff;aspect-ratio:1}
+.g3 div:nth-child(2){background:#ddd2ff}.g3 div:nth-child(3){background:#f1d9ef}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:8%;align-items:center}
+.ring2{aspect-ratio:1;border-radius:50%;border:10px solid #c4b5fd;border-top-color:var(--acc)}
+.doc{background:#fff;border:1px solid #e1dbf5;border-radius:8px;padding:8%;display:grid;gap:8px}
+.contact{text-align:center}
+.contact p{color:var(--soft);max-width:560px;margin:0 auto 30px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:620px;margin:0 auto}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;display:block;transition:.2s}
+.cc:hover,.cc:focus-visible{border-color:var(--acc2);transform:translateY(-3px)}
+.cc small{color:var(--soft);display:block;font-size:13px;margin-bottom:4px}
+.cc b{font-weight:500;overflow-wrap:anywhere}
+footer{border-top:1px solid #ffffff10;padding:26px 0;text-align:center;color:var(--soft);font-size:14px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+@media(max-width:760px){.about,.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+/* guide character */
+button.btn{font:inherit;color:inherit;background:none;cursor:pointer}
+button.btn.p{background:var(--acc)}
+.note{font-size:14px!important;margin-top:14px!important;color:var(--soft)}
+.proj .win,.proj h3{transition:box-shadow .3s,color .3s}
+.proj.hl .win{box-shadow:0 0 0 3px var(--acc2),0 0 50px #8b5cf688}
+.proj.hl h3{color:var(--acc2)}
+.guide{position:fixed;right:16px;bottom:12px;z-index:50;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.guide[hidden]{display:none}
+.guide>*{pointer-events:auto}
+.bubble{position:relative;width:310px;background:#1d1240f2;border:1px solid #4c3a8f;border-radius:20px;padding:16px 16px 12px;margin-bottom:70px;box-shadow:0 14px 40px #0009;backdrop-filter:blur(8px)}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:26px;width:16px;height:16px;background:#1d1240;border:1px solid #4c3a8f;border-left:0;border-bottom:0;transform:rotate(45deg)}
+.guide:not(.open) .bubble{display:none}
+.cap{margin:0 26px 10px 0;font-size:15px;line-height:1.5;min-height:3em;color:var(--soft)}
+.cap .w.on{color:var(--ink)}
+.ctrls{display:flex;flex-wrap:wrap;gap:6px}
+.ctrls button,.skipintro{font:500 13px Inter,sans-serif;color:var(--ink);background:#2a1d58;border:1px solid #4c3a8f;border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.ctrls button:hover,.skipintro:hover{border-color:var(--acc2)}
+.ctrls button[aria-pressed=true]{background:var(--acc)}
+.skipintro{margin-top:8px;width:100%;background:none}
+.x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#2a1d58;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.char{width:150px;height:180px;padding:0;border:0;background:none;cursor:pointer;flex:none;filter:drop-shadow(0 10px 24px #0008)}
+.char svg{width:100%;height:100%;display:block}
+.girl .m,.girl .heyes{display:none}
+.girl[data-m="0"] .m0,.girl[data-m="1"] .m1,.girl[data-m="2"] .m2,.girl[data-m="3"] .m3{display:inline}
+.girl.happy .m{display:none}.girl.happy .mh,.girl.happy .heyes{display:inline}.girl.happy .eye{display:none}
+.girl .eye{transform-box:fill-box;transform-origin:center;transition:transform .07s}
+.girl.blink .eye{transform:scaleY(.08)}
+.girl .head{transform-box:view-box;transform-origin:102px 214px;animation:sway 6s ease-in-out infinite}
+.girl .breath{transform-box:view-box;transform-origin:100px 240px;animation:breathe 3.6s ease-in-out infinite}
+.girl #arm{transform-box:view-box;transform-origin:160px 236px;opacity:0;transition:opacity .2s}
+.girl.waving #arm{opacity:1;animation:wave .4s ease-in-out 5 alternate}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes wave{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@media(max-width:600px){
+ .guide{flex-direction:column;align-items:flex-end;left:12px;right:12px;bottom:12px}
+ .bubble{width:100%;margin:0}
+ .bubble::after{right:30px;bottom:-9px;transform:rotate(135deg)}
+ .char{width:76px;height:76px;border-radius:50%;overflow:hidden;background:#1d1240;border:2px solid #d4c4fb}
+ .char svg{width:150px;height:180px;margin:-46px 0 0 -40px}
+}
+.avatar .hero-girl{width:150px;height:180px;position:relative;margin-top:-20px}
+.avatar .dot{display:none}
+@media(prefers-reduced-motion:reduce){.girl .head,.girl .breath,.girl.waving #arm{animation:none!important}}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-espresso" viewBox="0 0 64 64"><ellipse cx="32" cy="52" rx="24" ry="5" fill="#fff6e5"/><path d="M16 28h28v10a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z" fill="#fff6e5"/><path d="M44 31h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#2b1d15" stroke-width="3"/><path d="M17 28h26v4H17z" fill="#6b4328"/><path d="M27 10c-3 4 3 6 0 10M35 10c-3 4 3 6 0 10" fill="none" stroke="#2b1d15" stroke-width="2.5" stroke-linecap="round"/></symbol>
-<symbol id="i-cup" viewBox="0 0 64 64"><path d="M10 22h36v16a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z" fill="#fff6e5"/><path d="M46 26h4a7 7 0 0 1 0 14h-6" fill="none" stroke="#2b1d15" stroke-width="3.5"/><ellipse cx="28" cy="22" rx="18" ry="4" fill="#6b4328"/><path d="M28 25l-4-3a2.2 2.2 0 0 1 4-2 2.2 2.2 0 0 1 4 2z" fill="#fff6e5"/><path d="M21 6c-3 4 3 6 0 10M30 6c-3 4 3 6 0 10" fill="none" stroke="#2b1d15" stroke-width="2.5" stroke-linecap="round"/></symbol>
-<symbol id="i-iced" viewBox="0 0 64 64"><path d="M16 14h32l-4 40H20z" fill="#fff6e5" fill-opacity=".55" stroke="#2b1d15" stroke-width="3" stroke-linejoin="round"/><path d="M18 28h28l-2.4 26H20.4z" fill="#6b4328"/><rect x="22" y="30" width="9" height="9" rx="2" fill="#fff6e5" fill-opacity=".7"/><rect x="33" y="38" width="9" height="9" rx="2" fill="#fff6e5" fill-opacity=".7"/><path d="M36 14l6-10" stroke="#1e4b45" stroke-width="3.5" stroke-linecap="round"/></symbol>
-<symbol id="i-croissant" viewBox="0 0 64 64"><path d="M5 40c2-14 14-22 27-22s25 8 27 22c-6-3-9-1-13 3-4-5-8-5-14-5s-10 0-14 5c-4-4-7-6-13-3z" fill="#e0a04a" stroke="#8a5a1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 21l4 18M32 18v21M42 21l-4 18" stroke="#8a5a1f" stroke-width="2.5" stroke-linecap="round"/></symbol>
-<symbol id="i-bun" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#e8b56f" stroke="#8a5a1f" stroke-width="2.5"/><path d="M32 34c0-3 4-3 4 0s-3 7-7 5-4-11 3-14 14 3 14 11" fill="none" stroke="#8a5a1f" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="i-loaf" viewBox="0 0 64 64"><path d="M8 28a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v22H8z" fill="#d9a15a" stroke="#8a5a1f" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 25v9M32 25v9M42 25v9" stroke="#8a5a1f" stroke-width="2.5" stroke-linecap="round"/></symbol>
-<symbol id="i-bean" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="15" ry="24" fill="#6b4328"/><path d="M32 9c-8 14 8 26 0 46" fill="none" stroke="#f6e3c0" stroke-width="3" stroke-linecap="round"/></symbol>
-</defs></svg>
-<div class="wrap">
-  <header>
-    <a class="brand" href="#top">Kettle &amp; Crumb</a>
-    <nav><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
-  </header>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><span>ZN</span>Zarmeen</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
 
-  <main id="top">
-    <div class="hero">
-      <div class="hero-text">
-      <span class="status"><span class="dot" id="dot"></span><span id="statusText">Checking hours…</span></span>
-      <h1>Slow coffee, warm bread.</h1>
-      <p>A neighborhood café on Alder Street. We roast small batches every Tuesday and bake each morning before the doors open.</p>
-      <a class="btn" href="#menu">See the menu</a>
-      </div>
-      <svg class="art" viewBox="0 0 400 400" role="img" aria-label="A coffee cup and croissant surrounded by coffee beans"><circle cx="200" cy="200" r="190" fill="#f0c75e"/><circle cx="200" cy="200" r="140" fill="#1e4b45"/><use href="#i-cup" x="90" y="70" width="220" height="220"/><use href="#i-croissant" x="205" y="245" width="130" height="130"/><use href="#i-bean" x="30" y="60" width="64" height="64" transform="rotate(-25 62 92)"/><use href="#i-bean" x="320" y="85" width="52" height="52" transform="rotate(30 346 111)"/><use href="#i-bean" x="40" y="290" width="56" height="56" transform="rotate(-50 68 318)"/><use href="#i-bean" x="130" y="330" width="40" height="40" transform="rotate(70 150 350)"/></svg>
+<header class="hero wrap" id="home" data-spot="home">
+  <div class="avatar"><div class="ring"><div class="dot"></div></div><div class="face">ZN</div></div>
+  <div class="hi">Hello, I'm Zarmeen Noman</div>
+  <h1>I'm a <em>front-end web developer</em></h1>
+  <p>I build clean, modern and user-friendly websites with HTML, CSS and JavaScript, from online shops to learning platforms.</p>
+  <div class="btns"><button class="btn p meet" id="meetBtn" type="button">Meet me 👋</button><a class="btn" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+  <p class="note">Sound on for my voice intro.</p>
+</header>
+
+<section id="about" data-spot="about"><div class="wrap about">
+  <div>
+    <div class="head"><small>About me</small><h2>Websites that look good and are easy to use</h2></div>
+    <p>I'm a website developer focused on the front end, with a love for creative design. My core strengths are HTML, CSS and JavaScript, and I'm now learning back-end development.</p>
+    <p>I care about UI design and aim for layouts that are simple, modern and friendly for every visitor.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Front-end development</b><span>Clean layouts and modern, appealing interfaces</span></div>
+    <div class="fact"><b>Learning back-end</b><span>Practising to build complete websites</span></div>
+    <div class="fact"><b>UI design</b><span>Balanced, professional and smooth to use</span></div>
+  </div>
+</div></section>
+
+<section id="skills" data-spot="skills"><div class="wrap" style="text-align:center">
+  <div class="head"><small>Skills</small><h2>What I work with</h2></div>
+  <div class="skills" id="sk"></div>
+  <div class="orb">ZN</div>
+</div></section>
+
+<section id="projects" data-spot="projects"><div class="wrap">
+  <div class="head" style="text-align:center"><small>Projects</small><h2>Things I've built</h2></div>
+  <div id="pj"></div>
+</div></section>
+
+<section id="contact" class="contact" data-spot="contact"><div class="wrap">
+  <div class="head"><small>Contact</small><h2>Let's work together</h2></div>
+  <p>I'm open to internships, freelance work and new web projects. Reach out any time.</p>
+  <div class="cards">
+    <a class="cc" href="mailto:zarmeen0207@gmail.com"><small>Email</small><b>zarmeen0207@gmail.com</b></a>
+    <a class="cc" href="https://www.linkedin.com/in/zarmeennoman"><small>LinkedIn</small><b>linkedin.com/in/zarmeennoman</b></a>
+  </div>
+</div></section>
+
+<aside class="guide open" id="guide" aria-label="Portfolio guide">
+  <div class="bubble" id="bubble">
+    <p class="cap" id="cap" aria-live="polite">Hi! Press “Meet me” and I'll show you around.</p>
+    <div class="ctrls">
+      <button type="button" id="gPause">Pause</button>
+      <button type="button" id="gSkip">Skip</button>
+      <button type="button" id="gReplay">Replay</button>
+      <button type="button" id="gMute" aria-pressed="false">Mute</button>
     </div>
+    <button type="button" class="skipintro" id="gSkipIntro">Skip intro</button>
+    <button type="button" class="x" id="gClose" aria-label="Close guide">×</button>
+  </div>
+  <button type="button" class="char" id="gChar" aria-label="Show or hide the guide" aria-expanded="true">
+    <svg class="girl" id="girl" data-m="0" viewBox="0 0 200 240" aria-hidden="true">
+      <g class="breath" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 240C32 212 60 200 100 200C140 200 168 212 174 240Z" fill="#5a33a3"/>
+        <g id="arm">
+          <path d="M150 238C156 214 162 196 168 182L186 186C186 206 180 224 174 240Z" fill="#5a33a3"/>
+          <path d="M166 186C158 176 160 162 170 158C172 144 190 142 192 156C196 170 190 184 180 188Z" fill="#fbe1d0" stroke="#5a2fa0" stroke-width="2"/>
+        </g>
+        <g class="head">
+          <path d="M26 148C20 80 56 32 104 32C152 32 186 80 178 148C174 192 142 214 102 214C62 214 30 192 26 148Z" fill="#d4c4fb"/>
+          <path d="M58 98C72 64 136 64 150 98C130 84 78 84 58 98Z" fill="#4a2a82"/>
+          <path d="M56 116C58 88 80 84 104 84C130 84 150 92 152 116C154 154 136 188 104 190C72 188 54 154 56 116Z" fill="#fbe1d0"/>
+          <path d="M40 150C44 186 70 206 104 208M168 150C164 186 138 206 104 208" fill="none" stroke="#5a2fa0" stroke-width="2.5"/>
+          <path d="M52 52l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#5a2fa0"/>
+          <path d="M120 108q12-4 22 2" fill="none" stroke="#2b1d2a" stroke-width="2.6"/>
+          <path d="M66 110q10-5 20-1" fill="none" stroke="#2b1d2a" stroke-width="2.6"/>
+          <ellipse cx="72" cy="152" rx="11" ry="6" fill="#f4a6b4" opacity=".55"/>
+          <ellipse cx="136" cy="152" rx="11" ry="6" fill="#f4a6b4" opacity=".55"/>
+          <g class="eye">
+            <circle cx="78" cy="132" r="17" fill="#141014"/>
+            <circle cx="84" cy="126" r="5.5" fill="#fff"/><circle cx="72" cy="139" r="2" fill="#fff"/>
+            <path d="M64 147l-2 4M72 150l-1 4M82 150l1 4" stroke="#141014" stroke-width="1.8"/>
+          </g>
+          <g class="eye">
+            <circle cx="130" cy="132" r="17" fill="#141014"/>
+            <circle cx="136" cy="126" r="5.5" fill="#fff"/><circle cx="124" cy="139" r="2" fill="#fff"/>
+            <path d="M124 115l-1-6M131 114v-6M138 116l2-5M126 150l-1 4M136 150l1 4M144 147l2 4" stroke="#141014" stroke-width="1.8"/>
+          </g>
+          <g class="heyes" fill="none" stroke="#141014" stroke-width="4">
+            <path d="M64 136Q78 120 92 136"/><path d="M116 136Q130 120 144 136"/>
+          </g>
+          <g fill="none" stroke="#4a2a82" stroke-width="3.5">
+            <circle cx="78" cy="134" r="27"/><circle cx="130" cy="134" r="27"/>
+            <path d="M105 132q-1-4 0 0M105 133h-2"/><path d="M51 132H44M157 132h7"/>
+          </g>
+          <path class="m m0" d="M98 168l6-5 6 5" fill="none" stroke="#8a6a5a" stroke-width="2.4"/>
+          <ellipse class="m m1" cx="104" cy="167" rx="4" ry="2.6" fill="#a2505f"/>
+          <path class="m m2" d="M97 164Q104 163 111 164Q109.5 174 104 174Q98.5 174 97 164Z" fill="#a2505f"/>
+          <ellipse class="m m3" cx="104" cy="168" rx="3" ry="4.2" fill="#a2505f"/>
+          <path class="m mh" d="M95 163Q104 164 113 163Q111 176 104 176Q97 176 95 163Z" fill="#a2505f"/>
+        </g>
+      </g>
+    </svg>
+  </button>
+</aside>
 
-    <section id="menu">
-      <h2>Menu</h2>
-      <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
-      <div class="menu-grid">
-        <ul class="items" id="items"></ul>
-        <aside class="order" aria-live="polite">
-          <h3>Your order</h3>
-          <ul id="cart"></ul>
-          <p class="empty" id="empty">Nothing yet. Tap “Add” on any item.</p>
-          <div class="total"><span>Total</span><span id="total">$0.00</span></div>
-          <button class="btn" id="place" disabled>Place order</button>
-          <p class="confirm" id="confirm"></p>
-        </aside>
-      </div>
-    </section>
+<footer>© 2026 Zarmeen Noman · Built with HTML, CSS and JavaScript</footer>
 
-    <section>
-      <h2>Fresh every day</h2>
-      <div class="strip">
-        <div class="tile" style="background:#f2b8a2"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-croissant"/></svg><h3>Baked at 6 a.m.</h3><p>Croissants, buns and loaves come out of the oven before we unlock the door.</p></div>
-        <div class="tile" style="background:#f0c75e"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-bean"/></svg><h3>Roasted on Tuesdays</h3><p>Small batches, so the beans in your cup are never more than a week old.</p></div>
-        <div class="tile" style="background:#bfe0da"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cup"/></svg><h3>Poured to order</h3><p>Every drink is made when you order it, never batched ahead.</p></div>
-      </div>
-    </section>
-
-    <section id="visit">
-      <div class="visit">
-        <div>
-          <h2>Come say hi</h2>
-          <p>48 Alder Street</p>
-          <p>Fresh pastries are usually gone by noon, so come early.</p>
-          <p>hello@kettleandcrumb.example</p>
-        </div>
-        <table class="hours" id="hours" aria-label="Opening hours"></table>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Kettle &amp; Crumb Coffee. Made with care on Alder Street.</footer>
-</div>
-
+<script>
+{
+const skills=[["HTML5","Structure","#e34c26","H"],["CSS","Styling","#2965f1","C"],["JavaScript","Interaction","#d4a20b","JS"],["PHP","Back-end basics","#777bb4","PHP"]];
+document.getElementById('sk').innerHTML=skills.map(([n,d,c,a])=>`<div class="chip"><i style="background:${c}">${a}</i><div>${n}<small>${d}</small></div></div>`).join('');
+const pg={
+ forge:`<div class="split"><div style="display:grid;gap:10px"><div class="t"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="b"></div></div><div class="doc"><div class="l" style="background:#8b5cf6;width:50%"></div><div class="l"></div><div class="l"></div><div class="l" style="width:70%"></div></div></div><div class="g3"><div></div><div></div><div></div></div>`,
+ learn:`<div class="split"><div style="display:grid;gap:10px"><div class="t" style="width:90%"></div><div class="l"></div><div class="l" style="width:70%"></div><div class="b"></div></div><div class="ring2"></div></div><div class="l" style="width:40%"></div>`,
+ shop:`<div style="display:flex;justify-content:space-between;align-items:center"><div class="t" style="width:30%;height:12px"></div><div class="b" style="width:18%;height:16px"></div></div><div class="g3"><div></div><div></div><div></div></div><div class="g3"><div style="aspect-ratio:3"></div><div style="aspect-ratio:3"></div><div style="aspect-ratio:3"></div></div>`,
+ pana:`<div class="t" style="width:70%;margin:0 auto"></div><div class="l" style="width:50%;margin:0 auto"></div><div class="g3"><div style="background:#2a1f4d"></div><div style="background:#8b5cf6"></div><div style="background:#2a1f4d"></div></div>`};
+const projects=[
+ ["AgreementForge","Web platform","A modern platform for digital agreements, NDA management and revenue-sharing workflows.","https://ndaa-chi.vercel.app/","forge"],
+ ["E-Learning Landing Page","Landing page","An educational landing page showing online learning courses and AI-powered English learning.","https://landingpage-opal-sigma.vercel.app/","learn"],
+ ["Fashion E-Commerce Website","Online store","A stylish online shopping site with fashion products, collections and promotional offers.","https://online-mart-five.vercel.app/","shop"],
+ ["Panaverse Website","Education site · Tailwind CSS","An educational website about Web 3.0, artificial intelligence and metaverse development programs.","https://penaverse-web-with-tailwind.vercel.app/","pana"]];
+document.getElementById('pj').innerHTML=projects.map(([t,tag,d,u,k],i)=>`<article class="proj" data-spot="p${i}"><div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${u.replace('https://','')}</span></div><div class="pg">${pg[k]}</div></div></div><div><div class="tag">${tag}</div><h3>${t}</h3><p>${d}</p><a class="btn" href="${u}">Live preview ↗</a></div></article>`).join('');
+}
+</script>
+<script src="voice-data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
